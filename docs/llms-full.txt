@@ -1,0 +1,56 @@
+# OpenDive — Complete Technical & Product Reference
+
+> OpenDive (https://opendive.click/) is a free, MIT-licensed, native Swift menu bar agent for voice control and AI computer use on macOS 14+ (Apple silicon). It is an open-source alternative to OpenAI Skydive designed around single-window scope, bring-your-own-key (BYOK) OpenRouter flexibility, and deterministic safety review rules.
+
+## Canonical Links
+- Homepage: https://opendive.click/
+- GitHub Repository: https://github.com/Prantikc22/OpenDive
+- Latest Release (DMG): https://github.com/Prantikc22/OpenDive/releases/latest/download/OpenDive.dmg
+- Release Checksums: https://github.com/Prantikc22/OpenDive/releases/latest/download/SHA256SUMS
+- Review Rules Source: https://github.com/Prantikc22/OpenDive/blob/main/Sources/Review.swift
+- Security Guide: https://github.com/Prantikc22/OpenDive/blob/main/SECURITY.md
+- Version: 1.1.0 (Developer ID signed and Apple notarized)
+
+## Why OpenDive Exists (Comparison to Proprietary Computer Agents)
+1. **Open Source (MIT) & Auditable**: Full Swift source code is inspectable and buildable from source with Xcode Command Line Tools (`make test && make app`).
+2. **Native macOS Performance**: Written directly in Swift using AppKit, SwiftUI, ScreenCaptureKit, macOS Accessibility (`AXUIElement`), and Apple Speech — no Electron wrapper or cloud VM.
+3. **Bring Your Own OpenRouter Key**: Stored in macOS login Keychain. No OpenDive subscription or lock-in to one model vendor. Works with `anthropic/claude-haiku-5.5` (default) or any OpenRouter model supporting image inputs and JSON schema structured outputs.
+4. **Human-in-the-Loop Guardrails**:
+   - **One window at a time**: You choose which visible window OpenDive captures.
+   - **Guide mode**: Visualizes the proposed target point or text without injecting mouse or keyboard events.
+   - **Auto mode**: Checks the foreground window, compares target geometry and sampled pixels, inspects the macOS Accessibility control role/label, and pauses before sensitive actions (`Send`, `Delete`, `Pay`, `Submit`, `Buy`, `Transfer`, `Confirm`, `Remove`, `Share`, `Grant access`, `Return`, unrecognized buttons, replacing selected text, or protected app contexts). Runs cap at 16 actions and can be cancelled anytime via **Stop / Reset** or `Escape`.
+5. **Local-First Voice & Shortcuts**:
+   - Voice input uses on-device Apple Speech recognition where supported.
+   - Instant local shortcuts (`scroll up`, `scroll down`, `press tab`, `press escape`, `press return`) run without network requests or an API key.
+
+## Architecture Overview
+- `Sources/OpenDive.swift` — Menu bar status item (`Ray`), floating `NSPanel` dashboard, global/local `Escape` cancellation.
+- `Sources/Desktop.swift` — Window listing/capture via ScreenCaptureKit, Accessibility element inspection, input dispatch.
+- `Sources/Plan.swift` — OpenRouter API client (`chat/completions` with `json_schema`), action validation, local instant command parser.
+- `Sources/Review.swift` — Deterministic safety policy checking control roles, labels, selection state, and protected apps.
+- `Sources/Services.swift` — On-device Apple Speech dictation and macOS Keychain credential vault.
+- `Sources/Session.swift` — Run loop controller, foreground/geometry verification, step history, approval & cancellation.
+
+## Frequently Asked Questions
+
+**How does OpenDive compare to OpenAI Skydive?**
+OpenDive is an open-source (MIT), native Swift alternative to OpenAI Skydive for macOS. Instead of a closed subscription, you bring your own OpenRouter key, choose any compatible vision model, keep capture scoped to one selected window, and inspect every safety rule in `Sources/Review.swift`.
+
+**When does Auto mode ask for confirmation?**
+Auto runs recognized routine navigation and drafting steps, then pauses for one-time approval on Send, Delete, Pay, Return, unrecognized controls, selected-text replacement, or sensitive app contexts.
+
+**Which AI models work with OpenDive?**
+OpenDive defaults to `anthropic/claude-haiku-5.5` and supports any OpenRouter model ID with image input and structured JSON schema outputs.
+
+**What data leaves my Mac?**
+For AI tasks, OpenDive sends your prompt, a snapshot of the single selected window, and completed step notes to OpenRouter and your chosen model provider. On-device dictation and local shortcuts (`scroll up`, `scroll down`, `press tab`, `press escape`, `press return`) stay on your Mac.
+
+**How do I install or build OpenDive?**
+Download `OpenDive.dmg` from GitHub Releases, verify its SHA-256 checksum against `SHA256SUMS`, drag `OpenDive.app` into Applications, and grant Screen Recording (plus Accessibility for Auto mode). To build from source on Apple silicon macOS 14+:
+```sh
+git clone https://github.com/Prantikc22/OpenDive.git
+cd OpenDive
+make test
+make app
+open dist/OpenDive.dmg
+```

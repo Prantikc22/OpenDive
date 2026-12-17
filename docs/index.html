@@ -9,17 +9,170 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenDive — Control your Mac by voice with OpenRouter</title>
-<meta name="description" content="An open-source macOS computer agent. Speak or type a task, guide clicks and typing, and review sensitive actions. Bring your own OpenRouter key.">
+<title>OpenDive — Open-Source macOS Voice &amp; Window AI Agent (OpenAI Skydive Alternative)</title>
+<meta name="description" content="OpenDive is a free, open-source native Swift alternative to OpenAI Skydive for macOS. Speak or type a task, preview clicks in Guide mode, or run routine actions with review gates using your OpenRouter API key.">
+<meta name="keywords" content="OpenDive, OpenAI Skydive alternative, macOS AI agent, open source computer use macOS, voice control Mac AI, OpenRouter Mac agent, Swift accessibility agent">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://opendive.click/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://opendive.click/sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://opendive.click/llms.txt">
+<link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="https://opendive.click/llms-full.txt">
 <link rel="icon" href="ray.png">
 <link rel="stylesheet" href="style.css">
-<meta property="og:title" content="OpenDive — Your Mac, by voice">
-<meta property="og:description" content="A native, open-source AI agent for macOS. Bring your OpenRouter key.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenDive">
+<meta property="og:title" content="OpenDive — Open-Source AI Voice &amp; Window Agent for Mac">
+<meta property="og:description" content="A native Swift, MIT-licensed OpenAI Skydive alternative for macOS 14+. Bring your own OpenRouter key.">
 <meta property="og:image" content="https://opendive.click/preview.jpg">
 <meta property="og:url" content="https://opendive.click/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenDive","operatingSystem":"macOS 14+ (Apple silicon)","applicationCategory":"ProductivityApplication","license":"https://opensource.org/license/mit","url":"https://opendive.click/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta name="twitter:title" content="OpenDive — Open-Source AI Voice &amp; Window Agent for Mac">
+<meta name="twitter:description" content="Native Swift macOS computer-use agent with Guide &amp; Auto modes, on-device dictation, and BYO OpenRouter key.">
+<meta name="twitter:image" content="https://opendive.click/preview.jpg">
+<meta name="twitter:image:alt" content="OpenDive macOS menu bar agent drafting a reply and pausing for user review">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://opendive.click/#website",
+      "name": "OpenDive",
+      "url": "https://opendive.click/",
+      "description": "Open-source native Swift macOS computer-use and voice control agent."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://opendive.click/#app",
+      "name": "OpenDive",
+      "alternateName": ["OpenDive for Mac", "Ray"],
+      "description": "An open-source, MIT-licensed native Swift alternative to OpenAI Skydive for macOS 14+ (Apple silicon). Speak or type a task, share one selected window, preview controls in Guide mode, or run routine actions with automatic confirmation before sensitive controls in Auto mode using your own OpenRouter API key.",
+      "operatingSystem": "macOS 14+ (Apple silicon)",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.1.0",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "url": "https://opendive.click/",
+      "downloadUrl": "https://github.com/Prantikc22/OpenDive/releases/latest/download/OpenDive.dmg",
+      "codeRepository": "https://github.com/Prantikc22/OpenDive",
+      "programmingLanguage": "Swift",
+      "screenshot": "https://opendive.click/preview.jpg",
+      "featureList": [
+        "On-device Apple Speech voice dictation",
+        "Single-window ScreenCaptureKit scoping",
+        "Guide mode for previewing controls without clicking",
+        "Auto mode with Accessibility review gates before Send, Delete, Pay, and Return",
+        "Bring your own OpenRouter API key stored in macOS Keychain",
+        "Local offline shortcuts including scroll up, scroll down, press tab, press escape, and press return"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to get started with OpenDive on macOS",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Install OpenDive",
+          "text": "Open OpenDive.dmg, drag OpenDive into Applications, and verify the release SHA-256 checksum."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Connect OpenRouter",
+          "text": "Open the gear menu, paste your OpenRouter API key, and save it to your macOS login Keychain."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Try Guide or Auto mode",
+          "text": "Select a window, type or dictate a task such as scroll down, and review any sensitive steps."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does OpenDive compare to OpenAI Skydive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenDive is a free, MIT-licensed native Swift alternative to OpenAI Skydive for macOS. You bring your own OpenRouter API key, choose any compatible vision model, scope capture to one selected window, and inspect every safety review rule in the open-source repository."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does Auto ask me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auto runs recognized routine actions. Sending, deleting, payment controls, Return and uncertain targets trigger review. Detection can miss a risky control, so supervise each task."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with Claude Haiku 5.5. To change models, enter an OpenRouter ID supporting image input and structured outputs in the gear menu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it see other windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenDive lists visible windows for selection. The AI receives snapshots of the one you select. Keep that window in front while Auto runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What leaves my Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your task, selected window image and completed steps go to OpenRouter and the model provider for AI tasks. Keep private data out of the window. Dictation is processed on your Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try it without an API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Try scroll down in Guide mode. Simple local shortcuts work without a key. AI requests use your OpenRouter account and may cost money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click Stop / Reset in the panel or press Escape while it has focus. Keep an eye on each run. Models can misread a screen and make mistakes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I verify the download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the SHA-256 checksum against the GitHub release. Apple has notarized the app and disk image. The repository also includes instructions for building from source."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenDive open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. OpenDive is a native Swift app under the MIT license. Read the code on GitHub, build it yourself or propose an improvement."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
 </head>
 <body>
 <div class="sponsor" role="complementary" aria-label="Sponsor">
@@ -112,6 +265,7 @@
 <div><h3>03 &nbsp; Try Guide</h3><p>Select a window and type “scroll down” in Guide. Try the microphone for on-device dictation in supported languages.</p></div></div></section>
 <section id="faq"><div><label>FAQ</label><h2>Before you <em>start.</em></h2><a href="https://github.com/Prantikc22/OpenDive/issues">Ask on GitHub ↗</a></div>
 <div>
+<details><summary>How does OpenDive compare to OpenAI Skydive?</summary><p>OpenDive is a free, MIT-licensed native Swift alternative to OpenAI Skydive for macOS. You bring your own OpenRouter key, choose any compatible vision model, scope capture to one selected window, and inspect every review rule in the source code.</p></details>
 <details><summary>When does Auto ask me?</summary><p>Auto runs recognized routine actions. Sending, deleting, payment controls, Return and uncertain targets trigger review. Detection can miss a risky control, so supervise each task.</p></details>
 <details><summary>Which model should I choose?</summary><p>Start with Claude Haiku 5.5. To change models, enter an OpenRouter ID supporting image input and structured outputs in the gear menu.</p></details>
 <details><summary>Can it see other windows?</summary><p>OpenDive lists visible windows for selection. The AI receives snapshots of the one you select. Keep that window in front while Auto runs.</p></details>

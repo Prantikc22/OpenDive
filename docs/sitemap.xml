@@ -1,1 +1,42 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://opendive.click/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://opendive.click/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://opendive.click/preview.jpg</image:loc>
+      <image:title>OpenDive — Open-Source macOS Voice and Window AI Agent</image:title>
+      <image:caption>Interactive overview of OpenDive drafting an email reply and pausing for user review on macOS.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://opendive.click/demo.gif</image:loc>
+      <image:title>OpenDive Auto and Guide Workflow Demo</image:title>
+      <image:caption>Animated walkthrough of OpenDive reading a selected window, drafting a reply, and asking before sending.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://opendive.click/ray.png</image:loc>
+      <image:title>Ray — OpenDive Menu Bar Icon</image:title>
+      <image:caption>OpenDive menu bar mark indicating listening, working, review, and completion states on macOS.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://opendive.click/logo-light.png</image:loc>
+      <image:title>OpenDive Brand Logo</image:title>
+      <image:caption>OpenDive wordmark and icon for light backgrounds.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://opendive.click/llms.txt</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://opendive.click/llms-full.txt</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
