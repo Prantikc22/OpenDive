@@ -2,151 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freefall: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="Freefall is a free, open-source (MIT) alternative to OpenAI Skydive for macOS. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
-<link rel="canonical" href="https://walidboulanouar.github.io/freefall/">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Freefall">
-<meta property="og:title" content="Freefall: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. Freefall sees the screen and acts in your apps. Free, MIT, any model, macOS 14+.">
-<meta property="og:url" content="https://walidboulanouar.github.io/freefall/">
-<meta property="og:image" content="https://walidboulanouar.github.io/freefall/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://walidboulanouar.github.io/freefall/og.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDive — Control your Mac by voice with OpenRouter</title>
+<meta name="description" content="An open-source macOS computer agent. Speak or type a task, guide clicks and typing, and review sensitive actions. Bring your own OpenRouter key.">
+<link rel="canonical" href="https://prantikc22.github.io/OpenDive/">
+<link rel="icon" href="drop.svg">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://walidboulanouar.github.io/freefall/#app",
-      "name": "Freefall",
-      "description": "Open-source alternative to OpenAI Skydive. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
-      "url": "https://walidboulanouar.github.io/freefall/",
-      "sameAs": ["https://github.com/walidboulanouar/freefall"],
-      "downloadUrl": "https://github.com/walidboulanouar/freefall",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later (Apple silicon)",
-      "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": [
-        "Voice and text control of your Mac",
-        "Sees the screen and clicks, types and scrolls in your apps",
-        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
-        "Background mode: acts inside an app without moving your mouse pointer",
-        "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your Mac",
-        "Press Esc twice to stop everything",
-        "No telemetry"
-      ],
-      "dateModified": "2026-12-15"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://walidboulanouar.github.io/freefall/#site",
-      "name": "Freefall",
-      "url": "https://walidboulanouar.github.io/freefall/"
-    }
-  ]
-}
-</script>
+<meta property="og:title" content="OpenDive — Your Mac, by voice">
+<meta property="og:description" content="A native, open-source AI agent for macOS. Bring your OpenRouter key.">
+<meta property="og:image" content="https://prantikc22.github.io/OpenDive/preview.jpg">
+<meta property="og:url" content="https://prantikc22.github.io/OpenDive/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenDive","operatingSystem":"macOS 14+ (Apple silicon)","applicationCategory":"ProductivityApplication","license":"https://opensource.org/license/mit","url":"https://prantikc22.github.io/OpenDive/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Freefall home">
-      <img class="light" src="assets/freefall-logo-light.png" alt="Freefall" width="107" height="24">
-      <img class="dark" src="assets/freefall-logo-dark.png" alt="Freefall" width="107" height="24">
-    </a>
-    <nav aria-label="Main">
-      <a href="freefall-vs-openai-skydive/">Vs OpenAI Skydive</a>
-      <a href="best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="what-leaves-your-computer/">Privacy</a>
-      <a class="nav-gh" href="https://github.com/walidboulanouar/freefall">GitHub</a>
-    </nav>
-  </div>
+<header id="top">
+<nav><a class="brand" href="#top"><img src="drop.svg" alt="">OpenDive</a>
+<div><a href="#how">How it works</a><a href="#modes">Modes</a><a href="#faq">FAQ</a></div>
+<a class="git" href="https://github.com/Prantikc22/OpenDive"><span aria-hidden="true">☆</span> Star on GitHub</a></nav>
+<div class="intro">
+<a class="badge" href="https://github.com/Prantikc22/OpenDive/releases/latest"><i></i> Open source for macOS <b>↗</b></a>
+<h1>Say it. <em>Watch it happen.</em></h1>
+<p>OpenDive sees your screen and clicks, types, and scrolls for you.<br>Just speak or type a task and bring your OpenRouter key.</p>
+<div class="actions"><a class="btn" href="#install"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a><button class="play" id="play">▶ &nbsp; Play demo</button></div>
+</div>
+<div class="desktop" id="demo">
+<div class="mail window">
+<div class="toolbar"><i></i><i></i><i></i><strong>Inbox</strong><span>⌕ &nbsp; Search</span></div>
+<div class="mailbody"><aside>Mailboxes<b>✉ &nbsp; Inbox</b>☆ &nbsp; Flagged<br>➤ &nbsp; Sent<br>▤ &nbsp; Drafts</aside>
+<article><div class="from"><div class="avatar">MC</div><div><strong>Maya Chen</strong><br>Design review</div><small>9:41 AM</small></div>
+<p>Hey, can we move our design review to Thursday at 2? I’ll bring the new mockups.</p>
+<div class="reply"><strong>↩ &nbsp; Reply to Maya</strong><p id="draft">Thursday at 2 works for me. See you then!</p><span>Send ↑</span><img src="drop.svg" alt="" id="pointer"></div>
+</article></div></div>
+<div class="agent window"><strong><img src="drop.svg" alt="">OpenDive <small id="status">Waiting</small></strong>
+<div class="request">“Tell Maya Thursday works.”</div>
+<div class="switch">Dry-run <b>Background</b> Drive</div>
+<ol><li>Find Maya’s email</li><li>Open the conversation</li><li>Draft a reply</li><li>Ask before sending</li></ol>
+<div id="approval">Send this reply? <b>Review →</b></div></div>
+</div>
+<small class="caption">Interactive illustration · Fictional email · Nothing is sent</small>
 </header>
-
 <main>
-  <section class="hero wrap">
-    <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your Mac. Freefall sees the screen and clicks, types and scrolls in your apps, with any model you choose.</p>
-    <a class="btn" href="https://github.com/walidboulanouar/freefall">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      Star on GitHub
-    </a>
-    <p class="stars"><a href="https://github.com/walidboulanouar/freefall/stargazers">1,200+ GitHub stars in its first day</a>&nbsp;(as of 15 Dec 2026)</p>
-    <div class="hero-media">
-      <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2 id="install">Install</h2>
-    <p>You need macOS 14 or later on Apple silicon, the Command Line Tools and Python 3.11+ (or <a href="https://docs.astral.sh/uv/">uv</a>). Xcode is not needed.</p>
-<pre><code><span class="c"># 1. Command Line Tools, if you do not have them</span>
-xcode-select --install
-
-<span class="c"># 2. Get Freefall and build it (Python brain + Freefall.app)</span>
-git clone https://github.com/walidboulanouar/freefall
-cd freefall
-make app
-
-<span class="c"># 3. Open it</span>
-open app/build/Freefall.app</code></pre>
-    <p>Onboarding asks for three macOS permissions, lets you pick a model and paste its key (saved in your login Keychain), then runs a dry run that shows where it would click and clicks nothing. No key yet? Pick <b>Demo</b>, a scripted model that needs no key and no network.</p>
-
-    <h2>Why Freefall</h2>
-    <ul>
-      <li><b>Any model.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, or a local model with Ollama or LM Studio. OpenAI Skydive works only with OpenAI's model.</li>
-      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your Mac, not left to the model. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> Freefall shows what it sends and to which model, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
-      <li><b>Tested.</b> Over 300 automated tests; dependencies pinned to exact versions.</li>
-    </ul>
-
-    <h2>Since launch</h2>
-    <p class="muted small">As of 15 Dec 2026.</p>
-    <ul class="facts">
-      <li><b>1,200+ stars</b>on GitHub in its first day</li>
-      <li><b>190+ forks</b>in its first day</li>
-      <li><b>50+ pull requests</b>from the community</li>
-      <li><b>330,000+ views</b>on the launch post on X</li>
-    </ul>
-    <p>Freefall was built in about 30 minutes on launch night, using Skydive itself. It runs on macOS 14 or later on Apple silicon today; Windows and Linux are in preview (<a href="https://github.com/walidboulanouar/freefall/releases">releases</a>).</p>
-
-    <h2>Read next</h2>
-    <ul class="links">
-      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table and FAQ, dated 15 Dec 2026.</span></li>
-      <li><a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
-      <li><a href="freefall-vs-opensky/">Freefall vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. Freefall runs on macOS, with Windows and Linux in preview.</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your Mac.</span></li>
-      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
-    </ul>
-
-    <div class="cta">
-      <p>If Freefall is useful to you, star it on GitHub. It helps other people find it.</p>
-      <a class="btn" href="https://github.com/walidboulanouar/freefall">Star on GitHub</a>
-    </div>
-  </section>
+<section id="how">
+<label>HOW IT WORKS</label><h2>From a few words<br>to a finished <em>draft.</em></h2>
+<div class="steps">
+<div><div class="visual"><kbd>⌃</kbd><kbd>Space</kbd></div><h3>Tell it what you need</h3><p>Hold your talk shortcut or type in the menu bar. Try “Draft a reply to Maya about Thursday.”</p></div>
+<div><div class="visual"><div class="target"><img src="drop.svg" alt=""></div></div><h3>Follow the blue drop</h3><p>Your model reads the shared screen. The drop shows where OpenDive is about to act, one step at a time.</p></div>
+<div><div class="visual"><div class="check">Send reply? &nbsp; <b>Review</b></div></div><h3>Make the final call</h3><p>Review sensitive actions like sending by default. Press Escape twice within a second to stop a run.</p></div>
+</div></section>
+<section id="modes"><div><label>FOUR CONTROL MODES</label><h2>How much<br>should it <em>do?</em></h2><p>Pick a mode to see an example.</p><div id="choices"><button aria-pressed="true">Guide</button><button>Dry-run</button><button>Background</button><button>Drive</button></div></div>
+<div class="scene"><div class="window"><strong><img src="drop.svg" alt=""> <span id="mode">Guide</span></strong><h3 id="ask">“Show me where to turn on Focus.”</h3><p id="explain" aria-live="polite">OpenDive points out the control and explains the next step. You do the clicking.</p></div></div></section>
+<section id="install"><label>GET STARTED</label><h2>Ready to <em>dive in?</em></h2>
+<p>Apple silicon · macOS 14 or later · Free app, model usage billed separately</p>
+<a class="btn" href="https://github.com/Prantikc22/OpenDive/releases/latest/download/OpenDive.dmg">↓ &nbsp; Download OpenDive.dmg</a>
+<div class="steps">
+<div><h3>01 &nbsp; Install</h3><p>Open the disk image and drag OpenDive into Applications. This Developer ID build is not notarized. Check the <a href="https://github.com/Prantikc22/OpenDive/releases/latest">release checksum</a> before opening.</p></div>
+<div><h3>02 &nbsp; Connect</h3><p>Choose OpenRouter in setup, paste <a href="https://openrouter.ai/keys">your API key</a> into the Mac app and check it. OpenDive saves it in your login Keychain.</p></div>
+<div><h3>03 &nbsp; Try a dry run</h3><p>Review the sharing options and permissions. Type “scroll down” in Dry-run. For voice, choose a speech model in Settings → Voice.</p></div></div></section>
+<section id="faq"><div><label>FAQ</label><h2>Before you <em>start.</em></h2><a href="https://github.com/Prantikc22/OpenDive/issues">Ask on GitHub ↗</a></div>
+<div>
+<details><summary>What leaves my Mac?</summary><p>With OpenRouter, screen images, app context and prompts go to OpenRouter and the selected model provider. Whole-screen sharing is the default. Private mode limits capture to one app. Voice and safety checks may use other providers. Review the disclosure before starting.</p></details>
+<details><summary>Can I try it without an API key?</summary><p>Yes. Choose Demo for a scripted dry run. Real OpenRouter tasks use your own account and may cost money.</p></details>
+<details><summary>How do I stop it?</summary><p>Press Escape twice within a second or click Stop. Keep an eye on each run. Models can misread a screen and make mistakes.</p></details>
+<details><summary>Why does macOS show a warning?</summary><p>This release is signed with Developer ID but has not been notarized by Apple. Verify the download and source first. You can also build from source using the instructions on GitHub.</p></details>
+<details><summary>Is OpenDive open source?</summary><p>Yes. OpenDive builds on <a href="https://github.com/walidboulanouar/freefall">Freefall</a> under the MIT license. You can inspect the Swift app, Python runtime and tests on GitHub.</p></details>
+</div></section>
 </main>
-
-<footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="freefall-vs-openai-skydive/">Freefall vs OpenAI Skydive</a> · <a href="freefall-vs-opensky/">Freefall vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
-  <div class="wrap">
-    <span>Freefall is open source under the MIT license. Not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/walidboulanouar/freefall">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
-  </div>
-</footer>
-</body>
-</html>
+<footer><a class="brand" href="#top"><img src="drop.svg" alt="">OpenDive</a><a href="https://github.com/Prantikc22/OpenDive">Source ↗</a><a href="https://github.com/Prantikc22/OpenDive/blob/main/SECURITY.md">Security ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="site.js"></script></body></html>
