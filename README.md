@@ -16,8 +16,8 @@
 <p align="center">Speak or type a task. Auto handles routine steps and pauses at sensitive controls.</p>
 
 <p align="center">
-  <a href="https://prantikc22.github.io/OpenDive/#demo"><img src="docs/demo.gif" width="720" alt="Illustrated example of drafting a reply and reviewing a proposed click"></a><br>
-  <sub>Illustrated workflow with sample mail · <a href="https://prantikc22.github.io/OpenDive/">Explore the interactive demo</a></sub>
+  <a href="https://opendive.click/#demo"><img src="docs/demo.gif" width="720" alt="Illustrated example of drafting a reply and reviewing a proposed click"></a><br>
+  <sub>Illustrated workflow with sample mail · <a href="https://opendive.click/">Explore the interactive demo</a></sub>
 </p>
 
 <p align="center">
