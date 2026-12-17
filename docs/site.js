@@ -1,4 +1,7 @@
 const get = id => document.getElementById(id)
+try{if(sessionStorage.getItem('od_sponsor')==='off')document.documentElement.dataset.sponsor='off'}catch{}
+const sponsorClose=document.querySelector('.sponsor-x')
+if(sponsorClose)sponsorClose.onclick=()=>{document.documentElement.dataset.sponsor='off';try{sessionStorage.setItem('od_sponsor','off')}catch{}}
 const modes = [
   [get('ask').textContent, get('explain').textContent],
   ['“Draft a reply to this message.”', 'Auto finds the reply field and drafts your text. It pauses before sending or when the next control is unclear.']

@@ -4,6 +4,22 @@ body{margin:0;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button{font:inherit;border:none;background:none;padding:0}
 header,.scene,#install{background:#164ada url(sky.jpg) center/cover;color:white}
+.sponsor{position:relative;z-index:61;height:calc(38px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:#071634;color:#e2eeffc7;font-size:13.5px;line-height:1;letter-spacing:-.005em;overflow:hidden}
+html[data-sponsor=off] .sponsor{display:none}
+.sponsor-a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:100%;padding:0 48px;white-space:nowrap}
+.sponsor-a:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0000,#68f8ff24,#0000);transform:translateX(-100%);transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.sponsor-a:hover:after{transform:translateX(100%)}
+.sponsor-brand{display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:600;letter-spacing:-.02em}
+.sponsor-ico{width:16px;height:16px;color:#68f8ff;flex-shrink:0}
+.sponsor-dot{color:#e2eeff5c}
+.sponsor-tag{color:#e2eeffe6}
+.sponsor-cta{display:inline-flex;align-items:center;gap:5px;color:#68f8ff;font-weight:500;transition:color .2s}
+.sponsor-arr{width:14px;height:14px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.sponsor-a:hover .sponsor-cta{color:#a8fbff}
+.sponsor-a:hover .sponsor-arr{transform:translateX(3px)}
+.sponsor-x{position:absolute;right:8px;top:calc(50% + env(safe-area-inset-top,0px)/2);transform:translateY(-50%);width:30px;height:30px;border-radius:999px;display:grid;place-items:center;color:#e2eeff8c;transition:background .15s,color .15s}
+.sponsor-x:hover{background:#ffffff14;color:#fff}
+@media(max-width:767px){.sponsor{height:calc(36px + env(safe-area-inset-top,0px));font-size:13px}.sponsor-a{gap:7px;padding:0 44px 0 16px}.sponsor-tag{display:none}.sponsor-x{right:4px;width:36px;height:36px}}
 header{padding:0 4% 26px;text-align:center}
 nav,footer,.brand,nav div,.git,.badge,.btn,.actions,.toolbar,.mailbody,.from,.agent strong,.scene strong,#choices,.visual{display:flex;align-items:center}
 nav,footer{max-width:1240px;margin:auto;justify-content:space-between;height:90px;font-size:15px;font-weight:500}
