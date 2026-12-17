@@ -168,3 +168,69 @@ extension CGImage {
     return bytes
   }
 }
+
+extension Target {
+  @MainActor func inspect(_ action: Proposal) throws -> Control {
+    try validate()
+    guard AXIsProcessTrusted() else {
+      _ = AXIsProcessTrustedWithOptions(
+        [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
+      throw Problem("Allow Accessibility in System Settings and try again.")
+    }
+    let app = AXUIElementCreateApplication(pid)
+    let element: AXUIElement
+    let failure = Problem(
+      "Could not verify the control. Check that the target is uncovered and in front.")
+    if let p = action.point, action.action == .click || action.action == .scroll {
+      var hit: AXUIElement?
+      let x = Float(frame.minX + frame.width * p.x)
+      let y = Float(frame.minY + frame.height * p.y)
+      guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), x, y, &hit) == .success,
+        let hit
+      else { throw failure }
+      element = hit
+    } else {
+      var focused: CFTypeRef?
+      guard
+        AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused)
+          == .success, let focused
+      else { throw failure }
+      element = focused as! AXUIElement
+    }
+    var owner: pid_t = 0
+    guard AXUIElementGetPid(element, &owner) == .success, owner == pid else { throw failure }
+    func attribute(_ name: String) -> String {
+      var value: CFTypeRef?
+      guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else {
+        return ""
+      }
+      return value as? String ?? ""
+    }
+    let subrole = attribute(kAXSubroleAttribute)
+    guard subrole != kAXSecureTextFieldSubrole else {
+      throw Problem("OpenDive does not operate on password fields.")
+    }
+    let role = attribute(kAXRoleAttribute)
+    let labels = [
+      kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute, kAXPlaceholderValueAttribute,
+    ].map(attribute).filter { !$0.isEmpty }
+    let appID = (window.owningApplication?.bundleIdentifier ?? "").lowercased()
+    let protected = [
+      "terminal", "iterm", "ghostty", "warp", "scripteditor", "systempreferences", "keychain",
+      "password", "vscode", "xcode", "alacritty", "wezterm", "kitty",
+    ].contains(where: appID.contains)
+    var selected = false
+    if action.action == .type {
+      var range: CFTypeRef?
+      var r = CFRange()
+      if AXUIElementCopyAttributeValue(element, kAXSelectedTextRangeAttribute as CFString, &range)
+        == .success, let range, CFGetTypeID(range) == AXValueGetTypeID()
+      {
+        selected = AXValueGetValue(range as! AXValue, .cfRange, &r) && r.length > 0
+      }
+    }
+    return Control(
+      role: role, label: labels.joined(separator: " "), subrole: subrole, protectedApp: protected,
+      hasSelection: selected)
+  }
+}

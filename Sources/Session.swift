@@ -13,7 +13,9 @@ import SwiftUI
   @Published var step: Proposal?
   @Published var history: [String] = []
   @Published var local = false
-  @Published var guide = true
+  @Published var guide = false
+  private var pending: Control?
+  private var lastStep = ""
   private var worker: Task<Void, Never>?
   private let voice = Voice()
   private let network = URLSession(configuration: .ephemeral)
@@ -28,6 +30,7 @@ import SwiftUI
     image = nil
     step = nil
     original = nil
+    pending = nil
     status = message
   }
   func microphone() {
@@ -105,6 +108,8 @@ import SwiftUI
       return
     }
     history = []
+    lastStep = ""
+    pending = nil
     original = target
     local = Proposal.instant(input) != nil
     UserDefaults.standard.set(model, forKey: "planner")
@@ -137,38 +142,66 @@ import SwiftUI
       try Task.checkCancellation()
       result = try Router.response(data, status: (response as? HTTPURLResponse)?.statusCode ?? 0)
     }
-    step = result
     status = result.note
+    if guide || result.action == .done || result.action == .explain {
+      step = result
+      return
+    }
+    let signature =
+      "\(result.action.rawValue) \(result.x ?? 0) \(result.y ?? 0) \(result.text ?? "")"
+    if signature == lastStep && result.action != .scroll
+      && !(result.action == .key && result.text == "tab")
+    {
+      throw Problem("The same step was proposed twice. Check the window before retrying.")
+    }
+    lastStep = signature
+    let control = try target.inspect(result)
+    if let reason = Review.reason(result, control: control) {
+      pending = control
+      step = result
+      let name = control.label.isEmpty ? control.role : String(control.label.prefix(100))
+      status = "Review required · " + name + "\n" + reason + "\n" + result.note
+      return
+    }
+    try await execute(result, on: target, prior: screenshot, expected: control)
   }
+
   func approve() {
     guard !busy, !guide, let action = step, let target = original, let prior = image,
-      action.action != .done, action.action != .explain
+      let expected = pending
     else { return }
-    status = "Verifying the target…"
-    perform {
-      try target.validate()
-      let now = try await target.capture()
-      try Task.checkCancellation()
-      let before = prior.fingerprint(around: action.point)
-      let after = now.fingerprint(around: action.point)
-      let delta = zip(before, after).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
-      guard delta < 6 * before.count else {
-        throw Problem("The target changed. Review a new prediction.")
-      }
-      try target.send(action)
-      self.history.append(
-        action.label + (action.action == .type ? " — " + (action.text ?? "") : ""))
-      self.step = nil
-      self.image = nil
-      if self.local || self.history.count >= 10 {
-        self.status =
-          self.local
-          ? "Command sent locally." : "Reached ten steps. Check the result before continuing."
-        return
-      }
-      self.status = "Checking the result…"
-      try await Task.sleep(for: .milliseconds(550))
-      try await self.plan(target)
+    pending = nil
+    step = nil
+    perform { try await self.execute(action, on: target, prior: prior, expected: expected) }
+  }
+
+  private func execute(_ action: Proposal, on target: Target, prior: CGImage, expected: Control)
+    async throws
+  {
+    try Task.checkCancellation()
+    status = "Checking the target…"
+    try target.validate()
+    let now = try await target.capture()
+    try Task.checkCancellation()
+    let before = prior.fingerprint(around: action.point)
+    let after = now.fingerprint(around: action.point)
+    let delta = zip(before, after).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
+    guard delta < 6 * before.count, try target.inspect(action) == expected else {
+      throw Problem("The target changed. Start again to review the new window.")
     }
+    try Task.checkCancellation()
+    try target.send(action)
+    let detail = action.action == .type ? action.text ?? "" : String(expected.label.prefix(60))
+    history.append(action.label + (detail.isEmpty ? "" : " — " + detail))
+    image = nil
+    if local || history.count >= 16 {
+      status =
+        local
+        ? "Command sent locally." : "Stopped at 16 actions. Check the result before continuing."
+      return
+    }
+    status = "Checking the result…"
+    try await Task.sleep(for: .milliseconds(action.action == .type ? 180 : 300))
+    try await plan(target)
   }
 }

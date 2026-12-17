@@ -77,7 +77,7 @@ struct Dashboard: View {
             }
             Picker("Mode", selection: $session.guide) {
               Text("Guide").tag(true)
-              Text("Act with approval").tag(false)
+              Text("Auto").tag(false)
             }.pickerStyle(.segmented).labelsHidden().disabled(session.locked)
             HStack {
               TextField("Try “scroll down”", text: $session.input, axis: .vertical).lineLimit(1...4)
@@ -113,7 +113,7 @@ struct Dashboard: View {
               Text(
                 local
                   ? "Local shortcut. No screen images leave this Mac."
-                  : "Starting shares the selected window and task with OpenRouter and your model provider. In Act mode, each approved step shares an updated image. Close sensitive content first."
+                  : "Starting shares the selected window and task with OpenRouter and your model provider. Auto runs routine steps and shares updated images. Sensitive or uncertain steps pause. Close sensitive content first."
               )
               .font(.callout).foregroundStyle(.secondary)
               if !session.connected && !local {
@@ -145,12 +145,16 @@ struct Dashboard: View {
           Button("Hide") { NSApp.windows.first(where: { $0 is DeskPanel })?.orderOut(nil) }
           Spacer()
           if !settings {
-            Button(local ? "Preview locally" : "Share & preview") { session.start() }
-              .buttonStyle(.borderedProminent)
-              .disabled(
-                session.selected == 0
-                  || session.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                  || (!local && !session.connected))
+            Button(
+              session.guide
+                ? (local ? "Preview locally" : "Share & preview")
+                : (local ? "Run locally" : "Share & run")
+            ) { session.start() }
+            .buttonStyle(.borderedProminent)
+            .disabled(
+              session.selected == 0
+                || session.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || (!local && !session.connected))
           }
         }
       }.controlSize(.large).padding(14)
@@ -173,7 +177,7 @@ final class DeskPanel: NSPanel {
       guard Proposal.instant("scroll down")?.text == "down",
         (try? Proposal.parse(Data(#"{"action":"click","x":410,"y":510,"note":"Sample"}"#.utf8)))?
           .action == .click,
-        Bundle.main.image(forResource: "Wing") != nil
+        Bundle.main.image(forResource: "Ray") != nil
       else { exit(1) }
       print("OpenDive offline checks passed")
       return
@@ -188,16 +192,8 @@ final class DeskPanel: NSPanel {
   func applicationDidFinishLaunching(_ notification: Notification) {
     session = Session()
     menu = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    let symbol = NSImage(size: NSSize(width: 21, height: 19), flipped: true) { _ in
-      let path = NSBezierPath()
-      path.move(to: NSPoint(x: 1, y: 3))
-      for p in [(9, 7), (19, 1), (11, 18), (8, 12)] { path.line(to: NSPoint(x: p.0, y: p.1)) }
-      path.close()
-      NSColor.black.setFill()
-      path.fill()
-      return true
-    }
-    symbol.isTemplate = true
+    let symbol = NSImage(named: "RayMenu")
+    symbol?.size = NSSize(width: 24, height: 24)
     menu.button?.image = symbol
     menu.button?.toolTip = "OpenDive"
     menu.button?.target = self

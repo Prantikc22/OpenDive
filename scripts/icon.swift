@@ -1,8 +1,8 @@
 import AppKit
 
-let dir = URL(fileURLWithPath: ".build/Wing.iconset")
+let dir = URL(fileURLWithPath: ".build/Ray.iconset")
 try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-let logo = NSImage(contentsOfFile: "docs/wing.svg")!
+let logo = NSImage(contentsOfFile: "Resources/Ray.png")!
 for size in [16, 32, 128, 256, 512] {
   for scale in 1...2 {
     let n = size * scale
@@ -18,7 +18,7 @@ for size in [16, 32, 128, 256, 512] {
       starting: NSColor(srgbRed: 0.13, green: 0.32, blue: 0.8, alpha: 1),
       ending: NSColor(srgbRed: 0.02, green: 0.045, blue: 0.18, alpha: 1))!.draw(
         in: tile, angle: -66)
-    logo.draw(in: NSRect(x: 16, y: 16, width: 68, height: 68))
+    logo.draw(in: NSRect(x: 11, y: 11, width: 78, height: 78))
     NSGraphicsContext.restoreGraphicsState()
     let name = "icon_\(size)x\(size)" + (scale == 2 ? "@2x" : "") + ".png"
     try rep.representation(using: .png, properties: [:])!.write(

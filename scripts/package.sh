@@ -10,8 +10,9 @@ if [[ -n "$profile" && "$identity" == "-" ]]; then echo "Set SIGN_ID to a Develo
 rm -rf .build/volume
 mkdir -p "$app/Contents/"{MacOS,Resources} dist
 swift scripts/icon.swift
-iconutil -c icns .build/Wing.iconset -o "$app/Contents/Resources/Wing.icns"
+iconutil -c icns .build/Ray.iconset -o "$app/Contents/Resources/Ray.icns"
 cp Resources/Info.plist "$app/Contents/"
+cp docs/ray.png "$app/Contents/Resources/RayMenu.png"
 cp LICENSE "$app/Contents/Resources/"
 swiftc -swift-version 5 -target arm64-apple-macos14 -O -whole-module-optimization -parse-as-library Sources/*.swift -o "$app/Contents/MacOS/OpenDive"
 strip -S "$app/Contents/MacOS/OpenDive"

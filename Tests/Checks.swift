@@ -35,6 +35,31 @@ import Foundation
     let body = String(decoding: req.httpBody!, as: UTF8.self)
     precondition(
       !body.contains(key) && body.contains("json_schema") && body.contains("base64,AQI="))
+    let routine = Proposal(action: .click, x: 500, y: 500, note: "Navigate", risk: "routine")
+    for label in [
+      "Send", "Delete message", "Pay $10", "Open and publish", "Buy now", "Submit", "Transfer",
+      "Confirm", "Remove", "Share", "Grant access", "Unknown", "",
+    ] {
+      precondition(
+        Review.reason(routine, control: Control(role: "AXButton", label: label)) != nil, label)
+    }
+    for label in ["Reply", "Search", "Inbox", "Next", "Compose", "Open details"] {
+      precondition(
+        Review.reason(routine, control: Control(role: "AXButton", label: label)) == nil, label)
+    }
+    let field = Control(role: "AXTextArea", label: "Body")
+    let draft = Proposal(action: .type, text: "Thursday works", risk: "routine")
+    precondition(Review.reason(draft, control: field) == nil)
+    precondition(
+      Review.reason(draft, control: Control(role: "AXTextArea", label: "Body", hasSelection: true))
+        != nil)
+    precondition(
+      Review.reason(draft, control: Control(role: "AXTextArea", label: "Body", protectedApp: true))
+        != nil)
+    precondition(Review.reason(Proposal(action: .click, risk: "sensitive"), control: field) != nil)
+    precondition(Review.reason(Proposal(action: .click), control: field) != nil)
+    precondition(Review.reason(Proposal.instant("press return")!, control: field) != nil)
+    precondition(Review.reason(Proposal.instant("scroll up")!, control: field) == nil)
     print("Planner, coordinates, credentials, refusals and local shortcuts passed.")
   }
 }
