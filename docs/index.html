@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDive — Control your Mac by voice with OpenRouter</title>
+<meta name="description" content="An open-source macOS computer agent. Speak or type a task, guide clicks and typing, and review every action. Bring your own OpenRouter key.">
+<link rel="canonical" href="https://prantikc22.github.io/OpenDive/">
+<link rel="icon" href="wing.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="OpenDive — Your Mac, by voice">
+<meta property="og:description" content="A native, open-source AI agent for macOS. Bring your OpenRouter key.">
+<meta property="og:image" content="https://prantikc22.github.io/OpenDive/preview.jpg">
+<meta property="og:url" content="https://prantikc22.github.io/OpenDive/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenDive","operatingSystem":"macOS 14+ (Apple silicon)","applicationCategory":"ProductivityApplication","license":"https://opensource.org/license/mit","url":"https://prantikc22.github.io/OpenDive/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header id="top">
+<nav><a class="brand" href="#top"><img src="wing.svg" alt="">OpenDive</a>
+<div><a href="#how">How it works</a><a href="#modes">Modes</a><a href="#faq">FAQ</a></div>
+<a class="git" href="https://github.com/Prantikc22/OpenDive"><span aria-hidden="true">☆</span> Star on GitHub</a></nav>
+<div class="intro">
+<a class="badge" href="https://github.com/Prantikc22/OpenDive/releases/latest"><i></i> Open source for macOS <b>↗</b></a>
+<h1>One window. <em>Your call.</em></h1>
+<p>Speak or type a task. Preview every click before it happens.<br>A native Mac agent powered by your OpenRouter key.</p>
+<div class="actions"><a class="btn" href="#install"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download for Mac</a><button class="play" id="play">▶ &nbsp; Play demo</button></div>
+</div>
+<div class="desktop" id="demo">
+<div class="mail window">
+<div class="toolbar"><i></i><i></i><i></i><strong>Inbox</strong><span>⌕ &nbsp; Search</span></div>
+<div class="mailbody"><aside>Mailboxes<b>✉ &nbsp; Inbox</b>☆ &nbsp; Flagged<br>➤ &nbsp; Sent<br>▤ &nbsp; Drafts</aside>
+<article><div class="from"><div class="avatar">MC</div><div><strong>Maya Chen</strong><br>Design review</div><small>9:41 AM</small></div>
+<p>Hey, can we move our design review to Thursday at 2? I’ll bring the new mockups.</p>
+<div class="reply"><strong>↩ &nbsp; Reply to Maya</strong><p id="draft">Thursday at 2 works for me. See you then!</p><span>Send ↑</span><img src="wing.svg" alt="" id="pointer"></div>
+</article></div></div>
+<div class="agent window"><strong><img src="wing.svg" alt="">OpenDive <small id="status">Waiting</small></strong>
+<div class="request">“Tell Maya Thursday works.”</div>
+<div class="switch">Guide <b>Act with approval</b></div>
+<ol><li>Read the selected window</li><li>Review the target</li><li>Draft a reply</li><li>Review the next click</li></ol>
+<div id="approval">Send this reply? <b>Review →</b></div></div>
+</div>
+<small class="caption">Interactive illustration · Fictional email · Nothing is sent</small>
+</header>
+<main>
+<section id="how">
+<label>HOW IT WORKS</label><h2>From a few words<br>to a finished <em>draft.</em></h2>
+<div class="steps">
+<div><div class="visual"><kbd>Type</kbd><kbd>Dictate</kbd></div><h3>Tell it what you need</h3><p>Use the microphone or type in the menu bar. Try “Draft a reply to Maya about Thursday.”</p></div>
+<div><div class="visual"><div class="target"><img src="wing.svg" alt=""></div></div><h3>Check the target</h3><p>OpenDive shares one window with your model. A ring on the preview shows the proposed click.</p></div>
+<div><div class="visual"><div class="check">Send reply? &nbsp; <b>Review</b></div></div><h3>Make the final call</h3><p>Approve one action at a time. Stop whenever you like, or stay in Guide mode and do the clicking yourself.</p></div>
+</div></section>
+<section id="modes"><div><label>TWO CONTROL MODES</label><h2>How much<br>should it <em>do?</em></h2><p>Pick a mode to see an example.</p><div id="choices"><button aria-pressed="true">Guide</button><button>Act with approval</button></div></div>
+<div class="scene"><div class="window"><strong><img src="wing.svg" alt=""> <span id="mode">Guide</span></strong><h3 id="ask">“Where’s the search field in this window?”</h3><p id="explain" aria-live="polite">OpenDive points out the control and explains the next step. You do the clicking.</p></div></div></section>
+<section id="install"><label>GET STARTED</label><h2>Ready to <em>dive in?</em></h2>
+<p>Apple notarized · Apple silicon · macOS 14+ · Model usage billed separately</p>
+<a class="btn" href="https://github.com/Prantikc22/OpenDive/releases/latest/download/OpenDive.dmg">↓ &nbsp; Download OpenDive.dmg</a>
+<div class="steps">
+<div><h3>01 &nbsp; Install</h3><p>Open the disk image and drag OpenDive into Applications. Apple has notarized the signed app and disk image. Check the <a href="https://github.com/Prantikc22/OpenDive/releases/latest">release checksum</a> before opening.</p></div>
+<div><h3>02 &nbsp; Connect</h3><p>Open the gear menu, paste <a href="https://openrouter.ai/keys">your API key</a> into the Mac app and check it. OpenDive saves it in your login Keychain.</p></div>
+<div><h3>03 &nbsp; Try Guide</h3><p>Select a window and type “scroll down” in Guide. Try the microphone for on-device dictation in supported languages.</p></div></div></section>
+<section id="faq"><div><label>FAQ</label><h2>Before you <em>start.</em></h2><a href="https://github.com/Prantikc22/OpenDive/issues">Ask on GitHub ↗</a></div>
+<div>
+<details><summary>What leaves my Mac?</summary><p>Your task, selected window image and approved steps go to OpenRouter and the model provider for AI tasks. Keep private data out of the window. Dictation is processed on your Mac.</p></details>
+<details><summary>Can I try it without an API key?</summary><p>Yes. Try “scroll down” in Guide mode. Simple local shortcuts work without a key. AI requests use your OpenRouter account and may cost money.</p></details>
+<details><summary>How do I stop it?</summary><p>Click Stop / Reset in the panel or press Escape while it has focus. Keep an eye on each run. Models can misread a screen and make mistakes.</p></details>
+<details><summary>How can I verify the download?</summary><p>Check the SHA-256 checksum against the GitHub release. Apple has notarized the app and disk image. The repository also includes instructions for building from source.</p></details>
+<details><summary>Is OpenDive open source?</summary><p>Yes. OpenDive is a native Swift app under the MIT license. <a href="https://github.com/Prantikc22/OpenDive">Read the code</a>, build it yourself or propose an improvement.</p></details>
+</div></section>
+</main>
+<footer><a class="brand" href="#top"><img src="wing.svg" alt="">OpenDive</a><a href="https://github.com/Prantikc22/OpenDive">Source ↗</a><a href="https://github.com/Prantikc22/OpenDive/blob/main/SECURITY.md">Security ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="site.js"></script></body></html>

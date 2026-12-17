@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prantikc22.github.io/OpenDive/sitemap.xml
